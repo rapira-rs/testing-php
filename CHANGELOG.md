@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.9](https://github.com/rapira-rs/sdk-php/compare/testing-0.1.8...testing-0.1.9) (2026-12-04)
+
+
+### Features
+
+* require rapira/contract ^0.10 ([0fc3044](https://github.com/rapira-rs/sdk-php/commit/0fc304438f0f13ab621ec9bf8f39055e37de1e17))
+
+
+### Documentation
+
+* **testing:** add the logo and badges to the README ([97f300c](https://github.com/rapira-rs/sdk-php/commit/97f300caec228685f0eeaf6453909462549049b0))
+
 ## [0.1.8](https://github.com/rapira-rs/sdk-php/compare/testing-0.1.7...testing-0.1.8) (2026-10-06)
 
 

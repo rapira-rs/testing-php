@@ -15,18 +15,18 @@ final class PageNotFound extends \RuntimeException {}
 /**
  * Routes a request to a response body
  */
-function handle(Request $req): Generator|string
+function handle(Request $req): \Generator|string
 {
     return match ($req->target) {
         '/' => "hello from the async dispatcher\n",
         '/echo' => \is_string($req->body) ? $req->body : '',
         '/stream' => generateStream(),
         '/boom' => throw new \RuntimeException('the handler blew up'),
-        default => throw new PageNotFound("no route for {$req->target}"),
+        default => throw new \PageNotFound("no route for {$req->target}"),
     };
 }
 
-function generateStream(): Generator
+function generateStream(): \Generator
 {
     $j = \mt_rand(5, 20);
     for ($i = 0; $i < $j; $i++) {
@@ -40,10 +40,10 @@ $serve = static function (Exchange $ex): void {
     try {
         $body = handle($ex->getRequest());
         $ex->writeHead(200, ['content-type' => ['text/plain']]);
-        if ($body instanceof Generator) {
+        if ($body instanceof \Generator) {
             foreach ($body as $chunk) {
                 $ex->writeBody($chunk, eos: false);
-                Fiber::suspend();
+                \Fiber::suspend();
             }
 
             $ex->writeBody($body->getReturn());
@@ -52,7 +52,7 @@ $serve = static function (Exchange $ex): void {
         }
     } catch (RapiraThrowable) {
         // The host closed the exchange first — nothing to answer.
-    } catch (PageNotFound $e) {
+    } catch (\PageNotFound $e) {
         try {
             $ex->writeHead(404, ['content-type' => ['text/plain']]);
             $ex->writeBody("not found: {$e->getMessage()}\n");
@@ -69,7 +69,7 @@ $serve = static function (Exchange $ex): void {
 
 $d = \Rapira\get_dispatcher();
 
-/** @var array<int, Fiber> $fibers */
+/** @var array<int, \Fiber> $fibers */
 $fibers = [];
 $max = 100;
 
@@ -82,7 +82,7 @@ try {
         };
 
         if ($ex !== null) {
-            $fiber = new Fiber($serve);
+            $fiber = new \Fiber($serve);
             $fiber->start($ex);
             $fiber->isTerminated() or $fibers[] = $fiber;
         }

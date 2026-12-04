@@ -33,7 +33,7 @@
         "internal/dload": "^1.15",
         "internal/path": "^1.3",
         "internal/toml": "^1.1",
-        "rapira/contract": "^0.9.1",
+        "rapira/contract": "^0.10",
         "testo/testo": "^0.10.42"
     },
     "autoload": {
