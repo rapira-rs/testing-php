@@ -51,6 +51,31 @@ final class DLoaderTest
         }
     }
 
+    public function downloadsTheRequestedVersion(): void
+    {
+        $destination = Path::create(\sys_get_temp_dir())
+            ->join('rapira-dload-' . \bin2hex(\random_bytes(6)));
+        \mkdir((string) $destination, 0o777, true);
+
+        try {
+            (new DLoader())->download($destination, version: '0.9.2');
+
+            if (\PHP_OS_FAMILY === 'Windows') {
+                $command = \escapeshellarg((string) $destination->join('rapira.exe'));
+            } else {
+                # The flattened libphp is found only through the loader path, as Runner sets it.
+                $dir = \escapeshellarg((string) $destination);
+                $command = "LD_LIBRARY_PATH={$dir} DYLD_LIBRARY_PATH={$dir} "
+                    . \escapeshellarg((string) $destination->join('rapira'));
+            }
+            \exec($command . ' --version 2>&1', $output);
+
+            Assert::string(\implode("\n", $output))->contains('0.9.2');
+        } finally {
+            self::removeTree($destination);
+        }
+    }
+
     private static function removeTree(Path $dir): void
     {
         if (!$dir->isDir()) {

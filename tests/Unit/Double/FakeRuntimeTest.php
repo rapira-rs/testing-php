@@ -14,6 +14,7 @@ use Rapira\Internal\Runtime;
 use Rapira\LogLevel;
 use Rapira\Mode;
 use Rapira\Sdk\Testing\Double\FakeRuntime;
+use Rapira\Sdk\Testing\Double\WorkerRequest;
 use Rapira\Work;
 use Testo\Assert;
 use Testo\Codecov\Covers;
@@ -32,6 +33,7 @@ use function Rapira\log;
  */
 #[Test]
 #[Covers(FakeRuntime::class)]
+#[Covers(WorkerRequest::class)]
 final class FakeRuntimeTest
 {
     #[AfterTest]

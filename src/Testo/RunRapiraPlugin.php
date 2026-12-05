@@ -45,12 +45,16 @@ final class RunRapiraPlugin implements PluginConfigurator
      * @param Path|non-empty-string|null $config Base `rapira.toml` the server runs with; the listen
      * address, mode and entrypoint from {@see RunRapira} replace its own. When null,
      * `{workingDirectory}/rapira.toml` is used if it exists.
+     * @param non-empty-string $version Composer-style constraint on the downloaded rapira release, e.g.
+     * "^0.10"; "*" takes the latest stable release. Pin the minor your `rapira.toml` is written for:
+     * 0.x minors break the config.
      */
     public function __construct(
         Path|string $binary,
         Path|string $workingDirectory,
         private readonly ?string $phpVersion = null,
         Path|string|null $config = null,
+        private readonly string $version = '*',
     ) {
         $this->binary = Path::create($binary);
         $this->workingDirectory = Path::create($workingDirectory);
@@ -82,7 +86,7 @@ final class RunRapiraPlugin implements PluginConfigurator
             return;
         }
 
-        (new DLoader($logger))->download($this->binary->parent(), $this->phpVersion);
+        (new DLoader($logger))->download($this->binary->parent(), $this->phpVersion, $this->version);
 
         if (!$this->binary->exists()) {
             throw new \RuntimeException("rapira binary not found at: {$this->binary} (dload did not produce it)");

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.10](https://github.com/rapira-rs/sdk-php/compare/testing-0.1.9...testing-0.1.10) (2026-12-05)
+
+
+### Features
+
+* **testing:** choose the rapira release to download ([#22](https://github.com/rapira-rs/sdk-php/issues/22)) ([0fa00ac](https://github.com/rapira-rs/sdk-php/commit/0fa00acba8235423db7f6a2dad572c498bf463f6))
+
 ## [0.1.9](https://github.com/rapira-rs/sdk-php/compare/testing-0.1.8...testing-0.1.9) (2026-12-04)
 
 

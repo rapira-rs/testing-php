@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use Rapira\Sdk\Testing\Testo\RunRapiraPlugin;
 use Testo\Application\Config\FinderConfig;
+use Testo\Application\Config\Plugin\SuitePlugins;
 use Testo\Application\Config\SuiteConfig;
 
 /**
@@ -23,5 +25,17 @@ return [
         location: new FinderConfig(
             include: [__DIR__ . '/Acceptance'],
         ),
+    ),
+    new SuiteConfig(
+        name: 'Testing: Testo',
+        location: new FinderConfig(
+            include: [__DIR__ . '/Testo'],
+        ),
+        # Its own binary directory, apart from the acceptance suite's, so the plugin's download runs too.
+        plugins: SuitePlugins::with(new RunRapiraPlugin(
+            binary: \dirname(__DIR__) . '/runtime/testo/' . (\PHP_OS_FAMILY === 'Windows' ? 'rapira.exe' : 'rapira'),
+            workingDirectory: __DIR__ . '/Fixtures/app',
+            version: '^0.10',
+        )),
     ),
 ];

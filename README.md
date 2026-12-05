@@ -48,6 +48,8 @@ The `rapira` binary is downloaded on demand via [DLoad](https://github.com/php-i
 
 Attach `RunRapiraPlugin` to the suite in `testo.php`. It downloads the `rapira` binary (once, if missing) and binds the application directory the server runs from.
 
+`version` is a Composer-style constraint on the rapira release to download; it defaults to `*`, the latest stable release. Rapira 0.x minors break `rapira.toml`, so pin the minor your config is written for. `phpVersion` picks the embedded PHP (`8.5` by default).
+
 ```php
 use Rapira\Sdk\Testing\Testo\RunRapiraPlugin;
 use Testo\Application\Config\ApplicationConfig;
@@ -63,6 +65,7 @@ return new ApplicationConfig(
             plugins: SuitePlugins::with(new RunRapiraPlugin(
                 binary: __DIR__ . '/runtime/bin/rapira',
                 workingDirectory: __DIR__ . '/tests/Integration/App',
+                version: '^0.10',
             )),
         ),
     ],

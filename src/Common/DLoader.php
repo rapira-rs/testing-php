@@ -33,9 +33,6 @@ final readonly class DLoader
     /** @var non-empty-string dload identifier of the rapira software */
     private const SOFTWARE = 'rapira';
 
-    /** @var non-empty-string rapira releases {@see Runner} speaks to; 0.x minors break the CLI and config */
-    private const VERSION = '^0.9';
-
     /**
      * @param LoggerInterface $logger Receives each line of dload output at debug level.
      * @param \SplFileInfo|null $archive Local release asset to extract instead of downloading one from
@@ -62,17 +59,24 @@ final readonly class DLoader
      * @param Path $destination Directory to extract the release into.
      * @param non-empty-string|null $phpVersion Embedded-PHP version the asset must match; defaults to
      * "8.5" when null.
+     * @param non-empty-string $version Composer-style constraint on the rapira release, e.g. "^0.10";
+     * "*" takes the latest stable release. 0.x minors break `rapira.toml`, so pin the minor a config
+     * is written for.
      *
      * @psalm-suppress InternalMethod, InternalClass, InternalProperty dload's PHP API is `@internal`
      * but relied upon deliberately.
      */
-    public function download(Path $destination, ?string $phpVersion = null): void
+    public function download(Path $destination, ?string $phpVersion = null, string $version = '*'): void
     {
         $phpVersion ??= '8.5';
         $destination = $destination->absolute();
-        $this->logger->debug(
-            \sprintf('Downloading %s (php %s) via dload into %s', self::SOFTWARE, $phpVersion, $destination),
-        );
+        $this->logger->debug(\sprintf(
+            'Downloading %s %s (php %s) via dload into %s',
+            self::SOFTWARE,
+            $version,
+            $phpVersion,
+            $destination,
+        ));
 
         // Capture dload's console output at debug verbosity and replay it through the PSR logger.
         $output = new BufferedOutput(OutputInterface::VERBOSITY_DEBUG);
@@ -93,7 +97,7 @@ final readonly class DLoader
         // Target the in-memory software, extracting straight into the requested destination.
         $action = new DownloadConfig();
         $action->software = self::SOFTWARE;
-        $action->version = self::VERSION;
+        $action->version = $version;
         $action->extractPath = (string) $destination;
         # Follows the OS dload resolved for asset selection, so the layout matches the archive it picks.
         if ($container->get(OperatingSystem::class) === OperatingSystem::Windows) {

@@ -1,0 +1,3 @@
+# The Linux 0.10 release bundles PHP 8.5.13, on which rapira refuses more than one worker with OPcache.
+[http.pool]
+workers = 1
