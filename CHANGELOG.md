@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.11](https://github.com/rapira-rs/sdk-php/compare/testing-0.1.10...testing-0.1.11) (2026-12-07)
+
+
+### Bug Fixes
+
+* **opentelemetry:** export links with all-zero ids as the contract allows ([8bf8394](https://github.com/rapira-rs/sdk-php/commit/8bf8394605bd93c7cb4b7fdae349d2ab97099bc5))
+* **opentelemetry:** harden the span exporter and header getter, add acceptance tests ([#25](https://github.com/rapira-rs/sdk-php/issues/25)) ([8bf8394](https://github.com/rapira-rs/sdk-php/commit/8bf8394605bd93c7cb4b7fdae349d2ab97099bc5))
+
 ## [0.1.10](https://github.com/rapira-rs/sdk-php/compare/testing-0.1.9...testing-0.1.10) (2026-12-05)
 
 
